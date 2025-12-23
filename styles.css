@@ -1,8 +1,12 @@
 :root {
   --bg-main: #f4f7f3;
   --bg-card: #ffffff;
+
   --text-main: #2f3e34;
+  --text-muted: #6b7a70;
+
   --accent-soft: #a3c9a8;
+  --border-soft: #cfd8cf;
   
 }
 body {
@@ -34,8 +38,9 @@ button {
   padding: 0.75rem;
   font-size: 1rem;
   border-radius: 8px;
-  border: 1px solid #cfd8cf;
-  background: #eef3ee;
+  border: 1px solid var(--border-soft); /*subtle border*/
+  background: var(--bg-card); /* card color, soft */
+  color: var(--text-main); /* main text color */
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -44,7 +49,7 @@ button:hover {
   background: #e0ebe0;
 }
 button :focus {
-  outline: 3px solid #a3c9a8;
+  outline: 3px solid var(--accent-soft);
   outline-offset: 2px;
 }
 button:active {
@@ -73,4 +78,9 @@ h2 {
 p {
   font-size: 1rem;
   line-height: 1.6;
+  color: var(--text-main);
+}
+p.muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
 }
