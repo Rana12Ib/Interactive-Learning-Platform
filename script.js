@@ -2,10 +2,8 @@ const buttons = document.querySelectorAll("button");
 const message = document.getElementById("message");
 
 function handleAgeSelection(ageRange) {
-    message.textContent = "";
-    setTimeout(() => {
-        message.textContent = "Nice choice. We'll start by building something simple together.";
-    }, 300);
+const encodedAge = encodeURIComponent(ageRange);
+window.location.href = `kids.html?age=${encodedAge}`;
 }
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
