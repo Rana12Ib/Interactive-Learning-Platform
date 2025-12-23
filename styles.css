@@ -37,6 +37,7 @@ button {
   border: 1px solid #cfd8cf;
   background: #eef3ee;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 button:hover {
@@ -45,6 +46,9 @@ button:hover {
 button :focus {
   outline: 3px solid #a3c9a8;
   outline-offset: 2px;
+}
+button:active {
+  transform: none;
 }
 
 a {
