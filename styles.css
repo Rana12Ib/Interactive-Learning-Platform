@@ -31,3 +31,7 @@ button {
 button:hover {
   background: #e0ebe0;
 }
+button :focus {
+  outline: 3px solid #a3c9a8;
+  outline-offset: 2px;
+}
