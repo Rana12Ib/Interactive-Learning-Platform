@@ -1,8 +1,15 @@
+:root {
+  --bg-main: #f4f7f3;
+  --bg-card: #ffffff;
+  --text-main: #2f3e34;
+  --accent-soft: #a3c9a8;
+  
+}
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background-color: #f4f7f3;
-  color: #2f3e34;
+  background-color: var(--bg-main);
+  color: var(--text-main);
 }
 
 .container {
