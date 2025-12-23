@@ -42,3 +42,13 @@ button :focus {
   outline: 3px solid #a3c9a8;
   outline-offset: 2px;
 }
+
+a {
+  color: var(--text-main);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+}
+
+a:hover {
+  opacity: 0.8;
+}
