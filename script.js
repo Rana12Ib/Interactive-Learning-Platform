@@ -3,7 +3,7 @@ const message = document.getElementById("message");
 
 function handleAgeSelection(ageRange) {
 const encodedAge = encodeURIComponent(ageRange);
-window.location.href = `kids.html?age=${encodedAge}`;
+window.location.href = `kid.html?age=${encodedAge}`;
 }
 buttons.forEach((button) => {
   button.addEventListener("click", () => {

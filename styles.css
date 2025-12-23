@@ -13,11 +13,15 @@ body {
 }
 
 .container {
-  max-width: 600px;
+  max-width: 640px;
   margin: 4rem auto;
-  padding: 2rem;
-  background: white;
-  border-radius: 12px;
+  padding: 2.5rem;
+  background: var(--bg-card);
+  border-radius: 16px;
+}
+
+.container > * + * {
+  margin-top: 1.25rem;
 }
 
 .age-buttons {
