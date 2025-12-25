@@ -3,6 +3,7 @@ const actionButtons = document.querySelectorAll(".actions button");
 const runButton = document.querySelector(".run");
 const result = document.querySelector(".result");
 const resetButton = document.querySelector(".reset");
+const reflection = document.querySelector(".reflection");
 
 actionButtons.forEach(button => {button.addEventListener("click", () => {
     steps.push(button.textContent);
@@ -25,9 +26,11 @@ runButton.addEventListener("click", () => {
     result.innerHTML = `<p>The robot followed your instructions and watered the plant.
     Nice clear thinking.
     </p>`;
+    reflection.hidden = false;
 });
 
 resetButton.addEventListener("click", () => {
     steps.length = 0;
+    reflection.hidden = true;
     result.innerHTML = `<p class="muted">Steps cleared. Try again.</p>`;
 });
