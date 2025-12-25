@@ -131,3 +131,8 @@ p.muted {
   justify-content: center;
   font-size: 1.2rem;
 }
+
+.cell.plant {
+  background: var(--accent-soft);
+  font-size: 1.3rem;
+}
