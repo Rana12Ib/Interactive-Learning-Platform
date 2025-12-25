@@ -115,3 +115,19 @@ p.muted {
   padding-top: 1rem;
   border-top: 1px solid var(--border-soft);
 }
+
+.robot-grid {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.robot-grid .cell {
+  width: 50px;
+  height: 50px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}

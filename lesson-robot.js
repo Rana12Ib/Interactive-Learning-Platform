@@ -5,6 +5,12 @@ const result = document.querySelector(".result");
 const resetButton = document.querySelector(".reset");
 const reflection = document.querySelector(".reflection");
 
+let robotPosition = 0;
+const cells = document.querySelectorAll(".robot-grid .cell");
+
+// place robot at start
+cells[robotPosition].textContent = "🤖";
+
 actionButtons.forEach(button => {button.addEventListener("click", () => {
     steps.push(button.textContent);
     result.innerHTML = `<p class="muted">Steps chosen: ${steps.join(" ➡ ")}</p>`;
@@ -16,17 +22,31 @@ runButton.addEventListener("click", () => {
         return;
     }
 
-    if (!steps.includes("Water plant")) {
+    // reset grid
+    cells.forEach(cell => cell.textContent = "");
+    robotPosition = 0;
+    cells[robotPosition].textContent = "🤖";
+
+    steps.forEach(step => {
+        if (step === "Walk forward" && robotPosition < cells.length - 1) {
+            cells[robotPosition].textContent = "";
+            robotPosition ++;
+            cells[robotPosition].textContent = "🤖";
+        }
+        if (step === "Water plant" && robotPosition === cells.length - 1) {
+            result.innerHTML = `<p>The robot watered the plant. Nice clear instructions.</p>`;
+            reflection.hidden = false;
+        }
+    });
+
+    // if Water plant not reached
+
+    if (!steps.includes("Water plant") || robotPosition < cells.length - 1) {
         result.innerHTML = `<p class="muted">The robot followed your steps, but the plant is still dry.
         What could you add?
         </p>`;
         return;
     }
-
-    result.innerHTML = `<p>The robot followed your instructions and watered the plant.
-    Nice clear thinking.
-    </p>`;
-    reflection.hidden = false;
 });
 
 resetButton.addEventListener("click", () => {
