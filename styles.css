@@ -46,11 +46,14 @@ button {
 }
 
 button:hover {
-  background: #e0ebe0;
+  background: var(--accent-soft);
 }
-button :focus {
+button:focus {
   outline: 3px solid var(--accent-soft);
   outline-offset: 2px;
+}
+button:focus:not(:focus-visible) {
+  outline: none;
 }
 button:active {
   transform: none;
@@ -65,6 +68,13 @@ a {
 a:hover {
   opacity: 0.8;
 }
+a:focus{
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+a:focus:not(:focus-visible) {
+  outline: none;
+}
 
 h1 {
   font-size: 2rem;
@@ -73,6 +83,10 @@ h1 {
 
 h2 {
   font-size: 1.4rem;
+}
+
+h1, h2 {
+  color: var(--text-main);
 }
 
 p {
