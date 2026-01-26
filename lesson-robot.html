@@ -18,23 +18,19 @@
       <div class="cell plant" id="cell-4">🌱</div>
     </section>
 
-    <h1>Tell the robot what to do</h1>
+    <h1 id="lesson-title"></h1>
 
-    <p class="muted">Help the robot water the plant by giving clear steps.</p>
+    <p class="muted" id="lesson-instructions"></p>
 
     <section>
         <h2>Choose actions</h2>
 
-        <div class="actions">
-            <button>Walk forward</button>
-            <button>Turn left</button>
-            <button>Turn right</button>
-            <button>Water plant</button>
-        </div>
+        <div class="actions" id="actions"></div>
     </section>
 
     <section>
         <button class="run">Run instructions</button>
+        <p id="run-status" class="muted"></p>
     </section>
 
     <section>
@@ -44,6 +40,8 @@
     <section class="result">
         <p class="muted">Nothing has happened yet.</p>
     </section>
+
+    <section id="replay" class="muted" hidden></section>
 
     <section class="reflection" hidden>
       <p>
@@ -55,7 +53,15 @@
         <li>Trying again calmly</li>
       </ul>
     </section>
+
+    <section>
+  <h2>Steps chosen</h2>
+  <div class="steps-chosen" id="steps-chosen"></div>
+</section>
   </main>
+
+    <script src="lesson-data.js"></script>
     <script src="lesson-robot.js"></script>
+
 </body>
 </html>

@@ -10,3 +10,16 @@ buttons.forEach((button) => {
     handleAgeSelection(button.textContent);
   });
 });
+
+document.querySelectorAll(".age-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const age = btn.dataset.age;
+
+    if (age === "5-7") {
+      window.location.href = `kid.html?age=${age}`;
+    }
+    else {
+      alert("Coming soon 🚧")
+    }
+  })
+})
