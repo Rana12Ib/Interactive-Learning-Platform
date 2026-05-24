@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Get Started → go to age selector
   if (getStartedBtn) {
     getStartedBtn.addEventListener("click", () => {
-      window.location.href = "index.html";
+      window.location.href = "age-selector.html";
     });
   }
 
