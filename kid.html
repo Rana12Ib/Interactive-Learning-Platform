@@ -3,44 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calm Code Garden - Start</title>
+  <title>Calm Code Garden – Start</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body> 
-    <section class="curriculum">
-        <h2>Ages 5-7: Thinking Foundations</h2>
-        <p>
-            At this stage, children learn how actions create outcomes.
-            They practice sequencing, stopping at the right time, and understanding limits - all through visual interaction.
-        </p>
-        <ul class="skills">
-            <li>✔ Following steps in order</li>
-            <li>✔ Predicting outcomes</li>
-            <li>✔ Learning when to stop</li>
-            <li>✔ Fixing mistakes</li>
-        </ul>
+<body>
+  <section class="curriculum">
+    <h2>Ages 5–7: Thinking Foundations</h2>
+    <p>
+      At this stage, children learn how actions create outcomes.
+      They practice sequencing, stopping at the right time, and understanding limits — all through visual interaction.
+    </p>
+    <ul class="skills">
+      <li>✔ Following steps in order</li>
+      <li>✔ Predicting outcomes</li>
+      <li>✔ Learning when to stop</li>
+      <li>✔ Fixing mistakes</li>
+    </ul>
+  </section>
+
+  <main class="container">
+    <h1>Welcome</h1>
+    <p id="age-info"></p>
+    <p>We'll start with a small project and build from there. No rush.</p>
+    <p><a href="index.html">⬅ Choose a different age</a></p>
+
+    <button id="reset-progress">Reset Progress</button>
+
+    <section class="lesson-list">
+      <h2>Your lessons</h2>
+      <ul id="lesson-list" role="list"></ul>
     </section>
-    <main class="container">
-        <h1>Welcome</h1>
-        <p id="age-info"></p>
+  </main>
 
-        <p>
-            We'll start with a small project and build from there.
-            No rush.
-        </p>
-        <p>
-           <a href="index.html">⬅ Choose a different Age</a>
-        </p>
-
-        <button id="reset-progress">Reset Progress(dev)</button>
-        <section class="lesson-list">
-            <h2>Your lessons</h2>
-            <ul id="lesson-list"></ul>
-        </section>
-    </main>
-
-    
-    <script src="lesson-list.js"></script>
-    <script src="kid.js"></script>
+  <script src="lesson-list.js"></script>
+  <script src="kid.js"></script>
 </body>
 </html>

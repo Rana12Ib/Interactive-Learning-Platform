@@ -1,14 +1,12 @@
 :root {
   --bg-main: #f4f7f3;
   --bg-card: #ffffff;
-
   --text-main: #2f3e34;
   --text-muted: #6b7a70;
-
   --accent-soft: #a3c9a8;
   --border-soft: #cfd8cf;
-  
 }
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -24,6 +22,12 @@ body {
   border-radius: 16px;
 }
 
+.learners-age {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
 .container > * + * {
   margin-top: 1.25rem;
 }
@@ -36,20 +40,21 @@ body {
 
 button {
   padding: 0.8rem 1.5rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
   border-radius: 12px;
-  border: 1px solid var(--border-soft); /*subtle border*/
-  background-color: var(--accent-soft); /* card color, soft */
-  color: #fff; /* main text color */
+  border: 1px solid var(--border-soft);
+  background-color: var(--accent-soft);
+  color: #fff;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow  0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 button:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(0,0,0,0.1);
 }
-button:focus {
+
+button:focus-visible {
   outline: 3px solid var(--accent-soft);
   outline-offset: 2px;
 }
@@ -61,7 +66,7 @@ button:active {
 
 button.primary {
   background-color: var(--accent-soft);
-  color:#fff;
+  color: #fff;
 }
 
 button.secondary {
@@ -69,6 +74,7 @@ button.secondary {
   color: var(--text-main);
   border: 1px solid var(--border-soft);
 }
+
 a {
   color: var(--text-main);
   text-decoration: none;
@@ -78,17 +84,17 @@ a {
 a:hover {
   opacity: 0.8;
 }
-a:focus{
+
+a:focus-visible {
   outline: 3px solid var(--accent-soft);
   outline-offset: 2px;
 }
-a:focus:not(:focus-visible) {
-  outline: none;
-}
+
 a.button {
   display: inline-block;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 a.button:hover {
   transform: translateY(-2px);
 }
@@ -111,6 +117,7 @@ p {
   line-height: 1.6;
   color: var(--text-main);
 }
+
 p.muted {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -138,11 +145,13 @@ p.muted {
   gap: 0.5rem;
   margin-top: 1.5rem;
 }
+
 .robot-grid .cell {
   width: 50px;
   height: 50px;
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -154,23 +163,21 @@ p.muted {
   font-size: 1.3rem;
 }
 
-
 button.current-step {
   background-color: #a0d8ef;
   color: #000;
   border: 1px solid #7ab8c8;
 }
 
-
-p.hint{
+p.hint {
   font-style: italic;
   color: #5a5a5a;
   margin-top: 0.5rem;
 }
 
 .step-button.mistake {
-  outline: 2px dashed var(--accent-soft);
-  background-color: rgba(0, 0, 0, 0.03);
+  outline: 2px dashed #e07070;
+  background-color: rgba(224, 112, 112, 0.08);
 }
 
 .lesson-list ul {
@@ -187,22 +194,31 @@ p.hint{
 
 .lesson-list li.unlocked:hover {
   background: rgba(0, 0, 0, 0.05);
-  
 }
 
 li.locked {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
+}
+
+li.locked::after {
+  content: " 🔒";
+  font-size: 0.85em;
 }
 
 li.unlocked {
   cursor: pointer;
 }
 
+li.unlocked:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
 li.completed {
   font-weight: 600;
 }
-
 
 #lesson-list li.completed {
   color: #2e7d32;
@@ -222,13 +238,14 @@ li.completed {
   margin-top: 10px;
 }
 
-#hero {
-  min-height: 70vh;              /* enables vertical centering */
-  display: flex;
-  align-items: center;           /* vertical center */
-  justify-content: center;       /* horizontal center */
-  text-align: center;
+/* ── HERO ────────────────────────────────────────────── */
 
+#hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   padding: 4rem 2rem;
   background: linear-gradient(135deg, #d9f2e6, #ffffff);
   border-radius: 16px;
@@ -240,15 +257,12 @@ li.completed {
   max-width: 700px;
   display: flex;
   flex-direction: column;
-  align-items: center;   /* 🔥 centers h1 + p */
+  align-items: center;
   justify-content: center;
   margin: 0 auto;
   z-index: 2;
   position: relative;
-  left: 31.5%;
-  transform: translateY(-30%);
 }
-
 
 .hero-content h1 {
   font-size: 2.5rem;
@@ -265,14 +279,6 @@ li.completed {
   text-align: center;
 }
 
-.hero-content button {
-  margin-top: 2rem;
-  animation: fadeInUp 1.4s ease forwards;
-  opacity: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-
 .hero-btn-wrap {
   animation: fadeInUp 1.4s ease forwards;
   opacity: 0;
@@ -288,22 +294,23 @@ li.completed {
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(0,0,0,0.1);
 }
+
 @media (max-width: 768px) {
   .hero-content {
     max-width: 90%;
   }
-}
-@keyframes robotWalk {
-  0% { left: -80px; }
-  50% { left: 50%; }
-  100% { left: -80px; }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
 }
 
 @keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(20px); }
+  0%   { opacity: 0; transform: translateY(20px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
+/* ── CURRICULUM ──────────────────────────────────────── */
 
 .age-card:hover {
   transform: translateY(-5px);
@@ -314,16 +321,16 @@ li.completed {
   max-width: 900px;
   margin: 3rem auto;
   padding: 2rem;
-  background: linear-gradient(135deg, #f9f9f9,#d9f2e6);
+  background: linear-gradient(135deg, #f9f9f9, #d9f2e6);
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   text-align: center;
 }
 
 #curriculum h2 {
-font-size: 2rem;
-margin-bottom: 1.5rem;
-color: var(--text-main);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
 }
 
 .age-groups {
@@ -334,14 +341,13 @@ color: var(--text-main);
 }
 
 .age-card {
- background: var(--bg-main);
- border:2px solid var(--border-soft);
- border-radius: 12px;
- padding: 1rem 1.5rem;
- transition: transform 0.3s ease, box-shadow 0.3s ease;
- cursor: pointer;
+  background: var(--bg-main);
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
 }
-
 
 .age-card h3 {
   margin-top: 0;
@@ -350,7 +356,7 @@ color: var(--text-main);
 
 .age-card p {
   color: var(--text-muted);
-  margin:0.5rem 0 0;
+  margin: 0.5rem 0 0;
 }
 
 .age-card.active {
@@ -363,21 +369,22 @@ color: var(--text-main);
   cursor: not-allowed;
 }
 
+/* ── WHY PLATFORM ────────────────────────────────────── */
+
 #why-platform {
   max-width: 800px;
   margin: 4rem auto;
   padding: 2.5rem;
   background: linear-gradient(135deg, #ffffff, #eef7f0);
   border-radius: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
   text-align: center;
-
   animation: fadeInUp 1s ease forwards;
 }
 
 #why-platform h2 {
-font-size: 2rem;
-margin-bottom: 1rem;
+  font-size: 2rem;
+  margin-bottom: 1rem;
 }
 
 #why-platform p {
@@ -388,22 +395,19 @@ margin-bottom: 1rem;
   line-height: 1.7;
 }
 
+/* ── HAND ANIMATION ──────────────────────────────────── */
+
 #hand-container {
   position: relative;
   width: 100%;
   height: 300px;
-  
 }
-
-
-
 
 #hand-container img {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  transition: transform 1.5s ease; /* smooth movement */
-
+  transition: transform 1.5s ease;
 }
 
 #left-hand {
@@ -411,10 +415,19 @@ margin-bottom: 1rem;
 }
 
 #right-hand {
+  width: 500px;
   right: -300px;
 }
 
-@keyframes floatRobot {
-  0% {transform: translateY(0);}
-  100% { transform: translateY(0);}
+/* ── LESSON NAVIGATION ───────────────────────────────── */
+
+#next-lesson-btn {
+  margin-top: 2rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }

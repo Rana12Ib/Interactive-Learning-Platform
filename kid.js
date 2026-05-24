@@ -3,53 +3,64 @@ const params = new URLSearchParams(window.location.search);
 const age = params.get("age");
 
 if (age !== "5-7") {
-  document.body.innerHTML = "<h2>Coming soon 🚧</h2>";
+  document.body.innerHTML = "<main class='container'><h2>Coming soon 🚧</h2><p><a href='index.html'>← Go back</a></p></main>";
   throw new Error("Age not supported yet");
 }
-console.log("kid.js loaded");
 
 function isLessonComplete(id) {
-return localStorage.getItem(`lesson-complete-${id}`) === "true";
+  return localStorage.getItem(`lesson-complete-${id}`) === "true";
 }
 
-console.log("lessonList:", lessonList);
 if (age) {
   ageInfo.textContent = `This space is designed for curious learners around ${age}.`;
-}
-else {
+} else {
   ageInfo.textContent = "Let's grow something together.";
 }
+
 const lessonListEl = document.getElementById("lesson-list");
 
-
 lessonList.forEach((lesson, index) => {
-    const li = document.createElement("li");
-    li.textContent = lesson.title;
-    
-    const completed = isLessonComplete(lesson.id);
-    const prevLesson = lessonList[index - 1];
+  const li = document.createElement("li");
+  const completed = isLessonComplete(lesson.id);
+  const prevLesson = lessonList[index - 1];
+  const unlocked = !lesson.locked || (prevLesson && isLessonComplete(prevLesson.id));
 
-    const unlocked = !lesson.locked || (prevLesson && isLessonComplete(prevLesson.id)); 
-    
   if (completed) {
     li.classList.add("completed");
     li.innerHTML = `✅ ${lesson.title}`;
+    li.setAttribute("aria-label", `${lesson.title} – completed`);
+  } else {
+    li.textContent = lesson.title;
   }
+
   if (!unlocked) {
     li.classList.add("locked");
-  }
-  else {
+    li.setAttribute("aria-disabled", "true");
+    li.setAttribute("aria-label", `${lesson.title} – locked`);
+  } else {
     li.classList.add("unlocked");
-    li.addEventListener("click", () => {
+    li.setAttribute("tabindex", "0");
+    li.setAttribute("role", "button");
+    li.setAttribute("aria-label", `Start lesson: ${lesson.title}`);
+
+    const goToLesson = () => {
       window.location.href = `lesson-robot.html?lesson=${lesson.id}`;
+    };
+
+    li.addEventListener("click", goToLesson);
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        goToLesson();
+      }
     });
   }
 
-    lessonListEl.appendChild(li);
+  lessonListEl.appendChild(li);
 });
 
 const resetBtn = document.getElementById("reset-progress");
-console.log("resetBtn:", resetBtn);
+
 if (resetBtn) {
   resetBtn.addEventListener("click", () => {
     Object.keys(localStorage).forEach(key => {

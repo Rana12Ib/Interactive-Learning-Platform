@@ -3,50 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robot Lesson</title>
+  <title>Robot Lesson – Calm Code Garden</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
   <main class="container">
-    <!--content goes here-->
-    <section class="robot-grid">
-      <div class="cell" id="cell-0"></div>
-      <div class="cell" id="cell-1"></div>
-      <div class="cell" id="cell-2"></div>
-      <div class="cell" id="cell-3"></div>
-      <div class="cell plant" id="cell-4">🌱</div>
-    </section>
+    <section class="robot-grid" aria-label="Robot grid"></section>
 
     <h1 id="lesson-title"></h1>
-
     <p class="muted" id="lesson-instructions"></p>
 
     <section>
-        <h2>Choose actions</h2>
-
-        <div class="actions" id="actions"></div>
+      <h2>Choose actions</h2>
+      <div class="actions" id="actions" role="group" aria-label="Available actions"></div>
     </section>
 
     <section>
-        <button class="run">Run instructions</button>
-        <p id="run-status" class="muted"></p>
+      <h2>Steps chosen</h2>
+      <div class="steps-chosen" id="steps-chosen" aria-live="polite"></div>
     </section>
 
     <section>
-        <button class="reset">Clear steps</button>
+      <button class="run">Run instructions</button>
+      <p id="run-status" class="muted" aria-live="polite"></p>
     </section>
 
-    <section class="result">
-        <p class="muted">Nothing has happened yet.</p>
+    <section>
+      <button class="reset">Clear steps</button>
     </section>
 
-    <section id="replay" class="muted" hidden></section>
+    <section class="result" aria-live="polite">
+      <p class="muted">Nothing has happened yet.</p>
+    </section>
+
+    <section id="replay" class="muted" hidden aria-live="polite"></section>
 
     <section class="reflection" hidden>
-      <p>
-        What helped the robot succeed?
-      </p>
+      <p>What helped the robot succeed?</p>
       <ul>
         <li>Giving steps in order</li>
         <li>Noticing what was missing</li>
@@ -55,13 +48,13 @@
     </section>
 
     <section>
-  <h2>Steps chosen</h2>
-  <div class="steps-chosen" id="steps-chosen"></div>
-</section>
+      <button id="next-lesson-btn" class="primary" disabled>Next Lesson ▶</button>
+    </section>
+
+    <p><a href="kid.html">⬅ Back to lessons</a></p>
   </main>
 
-    <script src="lesson-data.js"></script>
-    <script src="lesson-robot.js"></script>
-
+  <script src="lesson-data.js"></script>
+  <script src="lesson-robot.js"></script>
 </body>
 </html>
